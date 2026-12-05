@@ -1,31 +1,25 @@
+/* =========================================================
+   FLASKLAB - style.css (tema Flask: merah matte + pastel)
+   Konsep: "Laboratorium yang hidup" - semua interaksi memakai cairan
+   ========================================================= */
+
+html { scroll-behavior: smooth; scrollbar-color: var(--hm-accent) var(--pg-bg); }
+
 body {
   font-family: Raleway, sans-serif;
-  background: #f6f8fd;
+  background: var(--pg-bg);
+  color: var(--hm-text);
 }
+body, main { overflow-x: clip; }
+main { padding-bottom: clamp(.5rem, 2vw, 1.5rem); }
 
-.bg-nav {
-  background-color: #f6f8fd;
-}
+::selection { background: var(--hm-accent); color: var(--hm-btntext); }
 
-.mt--2 {
-  margin-top: -0.5rem !important;
-}
+.bg-nav { background-color: var(--pg-bg); }
 
-.hr-dotted {
-  border-top: 1px dotted;
-  opacity: .25;
-}
+.mt--2 { margin-top: -0.5rem !important; }
 
-.navbar-light .navbar-nav .nav-link {
-  color: #212529 !important;
-  font-size: 16px;
-  font-weight: 600;
-  transition: all 0.4s;
-}
-
-.navbar-light .navbar-nav .nav-link:hover {
-  color: #0d6efd !important;
-}
+.hr-dotted { border-top: 1px dotted var(--hm-accent); opacity: .3; }
 
 .feature-icon-1 {
   display: inline-flex;
@@ -35,52 +29,15 @@ body {
   height: 5rem;
   font-size: 3rem;
   color: #fff;
-  border-radius: 100%;
+  border-radius: 30% !important;
+  background: var(--hm-disc) !important;
+  box-shadow: 4px 5px 0 var(--pg-shadow);
+  transition: transform .35s, border-radius .35s, background-color .4s, color .4s;
 }
 
-.btn-social-media {
-  color: #31316a;
-  background-color: #cdcfdf;
-  border-color: #cdcfdf;
-  width: 2rem;
-  height: 2rem;
-  padding: 1.2rem;
-  text-align: center;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 100%;
-}
-
-.btn-social-media:hover {
-  color: #fff;
-  background-color: #0d6efd;
-  border-color: #0d6efd;
-}
-
-/* Footer */
-.footer .copyright a {
-  color: #ee5050;
-  text-decoration: none;
-}
-
-.footer .copyright a:hover {
-  color: #eb2d2d;
-}
-
-.footer .link a {
-  color: #212529;
-  text-decoration: none;
-}
-
-.footer .link a:hover {
-  color: #0d6efd;
-}
-
-/* ===== HOME (tema FLASK) - semua class berawalan hm- ===== */
-:root { --fl-red: #e63946; --fl-red-dark: #b3202c; --fl-red-soft: #fff0f1; --fl-cream: #fff4f0; }
-
-/* warna yang bisa beranimasi saat ganti "ramuan" */
+/* =========================================================
+   PALET WARNA (bisa beranimasi, berubah saat memilih "ramuan")
+   ========================================================= */
 @property --hm-bg      { syntax: '<color>'; inherits: true; initial-value: #fdebe7; }
 @property --hm-bg2     { syntax: '<color>'; inherits: true; initial-value: #f9d7d3; }
 @property --hm-text    { syntax: '<color>'; inherits: true; initial-value: #3a1118; }
@@ -96,28 +53,48 @@ body {
 @property --hm-btn     { syntax: '<color>'; inherits: true; initial-value: #b3202c; }
 @property --hm-btntext { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 @property --hm-btnsh   { syntax: '<color>'; inherits: true; initial-value: #6b0f1a; }
+@property --pg-bg      { syntax: '<color>'; inherits: true; initial-value: #fff5f2; }
+@property --pg-card    { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --pg-line    { syntax: '<color>'; inherits: true; initial-value: #f4d3cf; }
+@property --pg-shadow  { syntax: '<color>'; inherits: true; initial-value: #f2c8c3; }
+@property --hm-pct     { syntax: '<integer>'; inherits: false; initial-value: 0; }
+@property --hm-fill    { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 
 /* Palet 1: Strawberry Milk (bawaan) */
-.hm-hero { --hm-bg: #fdebe7; --hm-bg2: #f9d7d3; --hm-text: #3a1118; --hm-muted: #3a1118bf; --hm-accent: #b3202c; --hm-disc: #c4373f; --hm-line: #fff7f3;
+:root {
+  --fl-red: #e63946; --fl-red-dark: #b3202c; --fl-red-soft: #fff0f1; --fl-cream: #fff4f0;
+  --hm-bg: #fdebe7; --hm-bg2: #f9d7d3; --hm-text: #3a1118; --hm-muted: #3a1118bf; --hm-accent: #b3202c; --hm-disc: #c4373f; --hm-line: #fff7f3;
   --hm-liq1: #8f1d2c; --hm-liq2: #5a0f1c; --hm-glass: #ffffff40; --hm-pastel: #ffe3a3; --hm-ide: #4a0f1b; --hm-btn: #b3202c; --hm-btntext: #ffffff; --hm-btnsh: #6b0f1a;
-  position: relative; overflow: hidden; display: flex; align-items: center; min-height: calc(100vh - 112px); padding: 1rem 0;
+  --pg-bg: #fff5f2; --pg-card: #ffffff; --pg-line: #f4d3cf; --pg-shadow: #f2c8c3;
+  --hm-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'%3E%3Cpath d='M0 9Q15 0 30 9T60 9T90 9T120 9V18H0Z'/%3E%3C/svg%3E");
+  transition: --hm-bg .9s, --hm-bg2 .9s, --hm-text .9s, --hm-muted .9s, --hm-accent .9s, --hm-disc .9s, --hm-line .9s, --hm-liq1 .9s, --hm-liq2 .9s,
+    --hm-glass .9s, --hm-pastel .9s, --hm-ide .9s, --hm-btn .9s, --hm-btntext .9s, --hm-btnsh .9s,
+    --pg-bg .9s, --pg-card .9s, --pg-line .9s, --pg-shadow .9s;
+}
+/* Palet 2: Peach Fizz */
+:root:has(#hmPot2:checked) { --hm-bg: #ffeadb; --hm-bg2: #ffd8c0; --hm-text: #3d1a14; --hm-muted: #3d1a14bf; --hm-accent: #c23a32; --hm-disc: #d9534a; --hm-line: #fff6ee;
+  --hm-liq1: #9a2d2a; --hm-liq2: #661818; --hm-glass: #ffffff40; --hm-pastel: #cfe8d5; --hm-ide: #5a1f1a; --hm-btn: #c23a32; --hm-btntext: #ffffff; --hm-btnsh: #6e1a16;
+  --pg-bg: #fff3ea; --pg-card: #fffdfa; --pg-line: #ffd8c2; --pg-shadow: #fbc8ad; }
+/* Palet 3: Rose & Lilac */
+:root:has(#hmPot3:checked) { --hm-bg: #f6e4ee; --hm-bg2: #ead0e0; --hm-text: #3a1230; --hm-muted: #3a1230bf; --hm-accent: #a61e4d; --hm-disc: #b3233f; --hm-line: #fff5fa;
+  --hm-liq1: #7a1236; --hm-liq2: #470a20; --hm-glass: #ffffff40; --hm-pastel: #e2d4ff; --hm-ide: #45122c; --hm-btn: #a61e4d; --hm-btntext: #ffffff; --hm-btnsh: #5e0f2b;
+  --pg-bg: #fbeff6; --pg-card: #fffafd; --pg-line: #ecd0e1; --pg-shadow: #e3c6e4; }
+/* Palet 4: Midnight Cherry (gelap) */
+:root:has(#hmPot4:checked) { --hm-bg: #2a0f17; --hm-bg2: #36141e; --hm-text: #ffe9e4; --hm-muted: #ffe9e4bf; --hm-accent: #ff8a8f; --hm-disc: #c0303a; --hm-line: #fff0ec;
+  --hm-liq1: #ffc2c6; --hm-liq2: #ff7f88; --hm-glass: #ffffff30; --hm-pastel: #bfe9d6; --hm-ide: #190509; --hm-btn: #ff8a8f; --hm-btntext: #3a0a12; --hm-btnsh: #12040a;
+  --pg-bg: #1e0a10; --pg-card: #2c111a; --pg-line: #4a1f2b; --pg-shadow: #11040a; }
+:root:has(#hmPot4:checked) .navbar-toggler-icon { filter: invert(1); }
+
+/* =========================================================
+   HOME (tema FLASK) - semua class berawalan hm-
+   ========================================================= */
+.hm-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: calc(100vh - 112px); padding: 1rem 0;
   margin: 0 clamp(.5rem, 1.5vw, 1.25rem) 1rem; border-radius: 40px; color: var(--hm-text); background-color: var(--hm-bg);
   border: 1px solid color-mix(in srgb, var(--hm-accent) 18%, transparent);
   background-image:
     radial-gradient(circle at 0% 100%, var(--hm-bg2) 0 30vmin, transparent calc(30vmin + 1px)),
     radial-gradient(circle at 95% 55%, var(--hm-pastel) 0 5vmin, transparent calc(5vmin + 1px)),
-    radial-gradient(circle at 52% 7%, var(--hm-pastel) 0 1.8vmin, transparent calc(1.8vmin + 1px));
-  transition: --hm-bg .9s, --hm-bg2 .9s, --hm-text .9s, --hm-muted .9s, --hm-accent .9s, --hm-disc .9s, --hm-line .9s, --hm-liq1 .9s, --hm-liq2 .9s,
-    --hm-glass .9s, --hm-pastel .9s, --hm-ide .9s, --hm-btn .9s, --hm-btntext .9s, --hm-btnsh .9s; }
-/* Palet 2: Peach Fizz */
-.hm-hero:has(#hmPot2:checked) { --hm-bg: #ffeadb; --hm-bg2: #ffd8c0; --hm-text: #3d1a14; --hm-muted: #3d1a14bf; --hm-accent: #c23a32; --hm-disc: #d9534a; --hm-line: #fff6ee;
-  --hm-liq1: #9a2d2a; --hm-liq2: #661818; --hm-glass: #ffffff40; --hm-pastel: #cfe8d5; --hm-ide: #5a1f1a; --hm-btn: #c23a32; --hm-btntext: #ffffff; --hm-btnsh: #6e1a16; }
-/* Palet 3: Rose & Lilac */
-.hm-hero:has(#hmPot3:checked) { --hm-bg: #f6e4ee; --hm-bg2: #ead0e0; --hm-text: #3a1230; --hm-muted: #3a1230bf; --hm-accent: #a61e4d; --hm-disc: #b3233f; --hm-line: #fff5fa;
-  --hm-liq1: #7a1236; --hm-liq2: #470a20; --hm-glass: #ffffff40; --hm-pastel: #e2d4ff; --hm-ide: #45122c; --hm-btn: #a61e4d; --hm-btntext: #ffffff; --hm-btnsh: #5e0f2b; }
-/* Palet 4: Midnight Cherry */
-.hm-hero:has(#hmPot4:checked) { --hm-bg: #2a0f17; --hm-bg2: #36141e; --hm-text: #ffe9e4; --hm-muted: #ffe9e4bf; --hm-accent: #ff8a8f; --hm-disc: #c0303a; --hm-line: #fff0ec;
-  --hm-liq1: #ffc2c6; --hm-liq2: #ff7f88; --hm-glass: #ffffff30; --hm-pastel: #bfe9d6; --hm-ide: #190509; --hm-btn: #ff8a8f; --hm-btntext: #3a0a12; --hm-btnsh: #12040a; }
+    radial-gradient(circle at 52% 7%, var(--hm-pastel) 0 1.8vmin, transparent calc(1.8vmin + 1px)); }
 
 /* latar matte: lingkaran kertas, bingkai tipis, tekstur grain */
 .hm-hero::before { content: ""; position: absolute; z-index: 0; width: 75vmin; height: 75vmin; border-radius: 50%; background: var(--hm-bg2); right: -20vmin; top: -30vmin; }
@@ -179,16 +156,39 @@ body {
 .hm-bub.b2 { animation-duration: 4.2s; animation-delay: .8s; } .hm-bub.b3 { animation-duration: 3s; animation-delay: 1.6s; } .hm-bub.b4 { animation-duration: 4.8s; animation-delay: .3s; }
 @keyframes hmRise { 0% { transform: translateY(0); opacity: .7; } 100% { transform: translateY(-120px); opacity: 0; } }
 
-.hm-orbit { position: absolute; z-index: 2; left: 50%; top: 50%; width: 128%; aspect-ratio: 1; margin: -64% 0 0 -64%; border-radius: 50%;
+.hm-orbit { position: absolute; z-index: 2; left: 50%; top: 50%; width: 128%; aspect-ratio: 1; margin: -64% 0 0 -64%; border-radius: 50%; pointer-events: none;
   border: 1px dashed color-mix(in srgb, var(--hm-text) 35%, transparent); animation: hmSpin 40s linear infinite; }
 .hm-orb { position: absolute; transform: translate(-50%, -50%); }
 .hm-orb-1 { top: 0; left: 50%; } .hm-orb-2 { top: 50%; left: 100%; } .hm-orb-3 { top: 100%; left: 50%; } .hm-orb-4 { top: 50%; left: 0; }
 @keyframes hmSpin { to { transform: rotate(360deg); } } @keyframes hmSpinRev { to { transform: rotate(-360deg); } }
-.hm-chip { display: inline-block; padding: .35rem .8rem; border-radius: 50px; font-size: .75rem; font-weight: 700; white-space: nowrap; color: #3a1118;
+.hm-chip { display: inline-block; pointer-events: auto; padding: .35rem .8rem; border-radius: 50px; font-size: .75rem; font-weight: 700; white-space: nowrap; color: #3a1118;
   background: var(--hm-pastel); box-shadow: 3px 4px 0 rgba(0, 0, 0, .18); animation: hmSpinRev 40s linear infinite; transition: background-color .25s, color .25s; }
 .hm-chip i { margin-right: .3rem; color: #b3202c; }
 .hm-chip:hover { background: var(--hm-accent); color: #fff; } .hm-chip:hover i { color: #fff; }
 .hm-flask-stage:hover .hm-orbit, .hm-flask-stage:hover .hm-chip { animation-play-state: paused; }
+
+/* TUANG RAMUAN: klik labu = labu miring, cairan mengalir, palet berganti ke yang berikutnya */
+.hm-pour { display: none; position: absolute; inset: 0; z-index: 1; margin: 0;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpath d='M9 2h6M10 2v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-11V2' fill='%23ffe3a3' stroke='%233a1118' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 16 3, pointer; }
+.hm-pour::before { content: ""; position: absolute; left: 50%; top: 56%; width: 16%; aspect-ratio: 1; margin: -8% 0 0 -8%; border-radius: 50%;
+  border: 2px solid var(--hm-line); animation: hmRing 2.4s ease-out infinite; }
+@keyframes hmRing { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2); opacity: 0; } }
+.hm-pour::after { content: "klik \00B7  tuang ramuan"; position: absolute; left: 50%; bottom: -.9rem; translate: -50% 0; padding: .25rem .7rem; border-radius: 50px; white-space: nowrap;
+  font: 700 .68rem "Courier New", monospace; color: var(--hm-btntext); background: var(--hm-btn); box-shadow: 3px 4px 0 var(--hm-btnsh);
+  opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+.hm-flask-stage:hover .hm-pour::after { opacity: 1; transform: none; }
+.hm-hero:has(#hmPot1:checked) .hm-pour-2, .hm-hero:has(#hmPot2:checked) .hm-pour-3,
+.hm-hero:has(#hmPot3:checked) .hm-pour-4, .hm-hero:has(#hmPot4:checked) .hm-pour-1 { display: block; }
+.hm-flask-stage::after { content: ""; position: absolute; z-index: 0; left: 84%; top: 15%; width: 5px; height: 0; border-radius: 5px; opacity: 0;
+  background: linear-gradient(var(--hm-liq1), var(--hm-liq2)); }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-tilt { animation: hmPourA 1.7s ease-in-out; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-tilt { animation: hmPourB 1.7s ease-in-out; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-flask-stage::after { animation: hmStreamA 1.7s ease-in-out; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-flask-stage::after { animation: hmStreamB 1.7s ease-in-out; }
+@keyframes hmPourA { 0%, 100% { transform: none; } 28%, 72% { transform: rotate(40deg); } }
+@keyframes hmPourB { 0%, 100% { transform: none; } 28%, 72% { transform: rotate(40deg); } }
+@keyframes hmStreamA { 0%, 28% { height: 0; opacity: 0; } 38% { opacity: 1; } 62% { height: 56%; opacity: 1; } 100% { height: 56%; opacity: 0; } }
+@keyframes hmStreamB { 0%, 28% { height: 0; opacity: 0; } 38% { opacity: 1; } 62% { height: 56%; opacity: 1; } 100% { height: 56%; opacity: 0; } }
 
 /* pilih ramuan (palet) */
 .hm-potions { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-top: 1.4rem; font-size: .72rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--hm-muted); }
@@ -224,20 +224,26 @@ body {
 .hm-route:hover .c { display: none; } .hm-route:hover .ok { display: inline; }
 
 @media (max-width: 991.98px) { .hm-hero { min-height: auto; border-radius: 28px; padding: 2rem 0; } .hm-flask-stage { width: 220px; } }
-@media (prefers-reduced-motion: reduce) { .hm-hero *, .hm-hero *::after { animation: none !important; } }
-/* ===== END HOME ===== */
 
-/* ===== NAVBAR (tema Flask) ===== */
-.navbar-light .navbar-nav .nav-link { position: relative; padding: .5rem 1rem; border-radius: 50px; letter-spacing: .4px; }
-.navbar-light .navbar-nav .nav-link::before { content: "/"; display: inline-block; width: 0; opacity: 0; overflow: hidden; color: var(--fl-red);
+/* =========================================================
+   NAVBAR: menu terisi cairan saat di-hover, menu aktif = pil penuh
+   ========================================================= */
+.navbar-brand .text-body { color: var(--hm-text) !important; }
+.navbar-brand svg { transition: transform .4s; }
+.navbar-brand:hover svg { animation: hmShake .7s ease; }
+@keyframes hmShake { 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+.navbar-toggler { border-color: color-mix(in srgb, var(--hm-text) 30%, transparent); }
+
+.navbar-light .navbar-nav .nav-link { position: relative; padding: .5rem 1rem; border-radius: 50px; letter-spacing: .4px;
+  color: var(--hm-text) !important; font-size: 16px; font-weight: 600;
+  background: linear-gradient(var(--hm-btn), var(--hm-btn)) 0 100% / 100% 0% no-repeat;
+  transition: background-size .45s cubic-bezier(.22, .9, .3, 1), color .3s; }
+.navbar-light .navbar-nav .nav-link::before { content: "/"; display: inline-block; width: 0; opacity: 0; overflow: hidden; color: currentColor;
   font-weight: 800; transition: width .3s, opacity .3s; }
-.navbar-light .navbar-nav .nav-link::after { content: ""; position: absolute; left: 1rem; right: 1rem; bottom: .1rem; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, #ff5a65, var(--fl-red-dark)); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
 .navbar-light .navbar-nav .nav-link:hover,
-.navbar-light .navbar-nav .nav-link:focus-visible { color: var(--fl-red-dark) !important; background: var(--fl-red-soft); }
+.navbar-light .navbar-nav .nav-link:focus-visible { color: var(--hm-btntext) !important; background-size: 100% 100%; }
 .navbar-light .navbar-nav .nav-link:hover::before,
 .navbar-light .navbar-nav .nav-link:focus-visible::before { width: .55em; opacity: 1; }
-.navbar-light .navbar-nav .nav-link:hover::after { transform: scaleX(1); }
 
 /* menu aktif (mengikuti #hash di URL, tanpa JavaScript) */
 html:not(:has(:target)) .navbar-nav .nav-link[href="#home"],
@@ -245,7 +251,7 @@ html:has(#home:target) .navbar-nav .nav-link[href="#home"],
 html:has(#services:target) .navbar-nav .nav-link[href="#services"],
 html:has(#about:target) .navbar-nav .nav-link[href="#about"],
 html:has(#portfolio:target) .navbar-nav .nav-link[href="#portfolio"],
-html:has(#contact:target) .navbar-nav .nav-link[href="#contact"] { color: var(--fl-red-dark) !important; background: var(--fl-red-soft); }
+html:has(#contact:target) .navbar-nav .nav-link[href="#contact"] { color: var(--hm-btntext) !important; background-size: 100% 100%; }
 html:not(:has(:target)) .navbar-nav .nav-link[href="#home"]::before,
 html:has(#home:target) .navbar-nav .nav-link[href="#home"]::before,
 html:has(#services:target) .navbar-nav .nav-link[href="#services"]::before,
@@ -254,6 +260,685 @@ html:has(#portfolio:target) .navbar-nav .nav-link[href="#portfolio"]::before,
 html:has(#contact:target) .navbar-nav .nav-link[href="#contact"]::before { width: .55em; opacity: 1; }
 
 /* ikon sosial media */
-.btn-social-media { color: var(--fl-red-dark); background: var(--fl-red-soft); border-color: #ffd6d9; transition: transform .25s, background .25s, color .25s, box-shadow .25s; }
-.btn-social-media:hover { color: #fff; background: var(--fl-red); border-color: var(--fl-red); transform: translateY(-3px) rotate(-8deg); box-shadow: 0 6px 14px rgba(230,57,70,.35); }
-/* ===== END NAVBAR ===== */
+.btn-social-media { color: var(--hm-accent); background-color: color-mix(in srgb, var(--hm-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--hm-accent) 25%, transparent); width: 2rem; height: 2rem; padding: 1.2rem; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 100%;
+  transition: transform .25s, background-color .25s, color .25s, box-shadow .25s; }
+.btn-social-media:hover { color: var(--hm-btntext); background-color: var(--hm-btn); border-color: var(--hm-btn);
+  transform: translateY(-3px) rotate(-8deg); box-shadow: 0 5px 0 var(--hm-btnsh); }
+
+/* =========================================================
+   MENU LAIN: Services, About, Portfolio, Contact
+   (gaya dipasang lewat id/class template, HTML tidak diubah)
+   ========================================================= */
+:is(#services, #about, #portfolio, #contact) { position: relative; isolation: isolate; padding-block: clamp(2.5rem, 6vw, 4.5rem) !important; }
+
+/* bentuk dekoratif di latar tiap menu */
+:is(#services, #about, #portfolio, #contact)::before,
+:is(#services, #about, #portfolio, #contact)::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+:is(#services, #about, #portfolio, #contact)::before { width: clamp(90px, 14vw, 190px); aspect-ratio: 1; top: 6%; left: -3%; background: var(--hm-bg2); }
+:is(#services, #about, #portfolio, #contact)::after { width: clamp(60px, 9vw, 120px); aspect-ratio: 1; bottom: 8%; right: -2%;
+  border: 2px dashed color-mix(in srgb, var(--hm-accent) 40%, transparent); }
+:is(#about, #portfolio)::before { left: auto; right: -3%; }
+:is(#about, #portfolio)::after { right: auto; left: -2%; }
+
+/* judul tiap menu + angka hantu raksasa di belakangnya */
+:is(#services, #about, #portfolio, #contact) .col-lg-8 { position: relative; }
+:is(#services, #about, #portfolio, #contact) .col-lg-8::before { position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -52%; pointer-events: none; white-space: nowrap;
+  font: 800 clamp(6rem, 19vw, 13rem)/1 Georgia, "Times New Roman", serif; font-style: italic; color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--hm-accent) 22%, transparent); transition: color .6s; }
+:is(#services, #about, #portfolio, #contact) .col-lg-8:hover::before { color: color-mix(in srgb, var(--hm-accent) 7%, transparent); }
+#services .col-lg-8::before { content: "01"; } #about .col-lg-8::before { content: "02"; }
+#portfolio .col-lg-8::before { content: "03"; } #contact .col-lg-8::before { content: "04"; }
+
+:is(#services, #about, #portfolio, #contact) .col-lg-8 > h3 { position: relative; display: inline-block; padding-bottom: .95rem;
+  margin-bottom: 1.1rem !important; font-size: clamp(1.5rem, 2.2vw + .6rem, 2.1rem); letter-spacing: .5px; color: var(--hm-text); }
+:is(#services, #about, #portfolio, #contact) .col-lg-8 > h3::before { display: block; margin-bottom: .45rem; font: 700 .72rem "Courier New", monospace;
+  letter-spacing: 2px; color: var(--hm-accent); }
+#services .col-lg-8 > h3::before { content: '@app.route("/services")'; }
+#about .col-lg-8 > h3::before { content: '@app.route("/about")'; }
+#portfolio .col-lg-8 > h3::before { content: '@app.route("/portfolio")'; }
+#contact .col-lg-8 > h3::before { content: '@app.route("/contact")'; }
+:is(#services, #about, #portfolio, #contact) .col-lg-8 > h3::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 56px; height: 4px;
+  margin-left: -28px; border-radius: 4px; background: linear-gradient(90deg, var(--hm-accent) 70%, var(--hm-pastel) 70%); transition: width .4s, margin-left .4s; }
+:is(#services, #about, #portfolio, #contact) .col-lg-8:hover > h3::after { width: 120px; margin-left: -60px; }
+:is(#services, #about, #portfolio, #contact) .lead { color: var(--hm-muted); font-size: clamp(.95rem, .4vw + .85rem, 1.1rem); font-weight: 400; }
+
+/* teks umum, kode inline, tautan */
+:is(#services, #about, #portfolio, #contact) :is(.text-muted, .text-secondary) { color: var(--hm-muted) !important; }
+:is(#services, #about, #portfolio, #contact) .text-primary { color: var(--hm-accent) !important; }
+:is(#services, #about, #portfolio, #contact) :is(.bg-white, .bg-light) { background: var(--pg-card) !important; }
+:is(#services, #about, #portfolio, #contact) code { color: var(--hm-accent); background: color-mix(in srgb, var(--hm-accent) 10%, transparent);
+  padding: .1em .4em; border-radius: 6px; font-size: .85em; }
+:is(#services, #about, #portfolio, #contact) a:not(.btn) { color: var(--hm-accent); text-underline-offset: 3px; }
+:is(#services, #about, #portfolio, #contact) a:not(.btn):hover { color: var(--hm-text); }
+:is(#services, #about, #portfolio, #contact) :is(a, .btn):focus-visible { outline: 3px solid var(--hm-accent); outline-offset: 3px; border-radius: 6px; }
+
+/* grid responsif otomatis untuk Services & Portfolio (3 -> 2 -> 1 kolom) */
+:is(#services, #portfolio) .row.py-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem); margin-inline: 0; counter-reset: svc; }
+:is(#services, #portfolio) .row.py-4 > [class*="col-"] { width: auto; max-width: none; padding: 0; margin: 0 !important; }
+:is(#services, #portfolio) .row.py-4 > [class*="col-"] .card { height: 100%; }
+
+/* kartu matte */
+:is(#services, #portfolio, #contact) .card { --bs-card-bg: var(--pg-card); position: relative; overflow: hidden; isolation: isolate; color: var(--hm-text);
+  background: var(--pg-card) !important; border: 1px solid var(--pg-line) !important; border-radius: 1.25rem !important;
+  box-shadow: 6px 8px 0 var(--pg-shadow) !important; transition: transform .25s, box-shadow .25s, opacity .3s, filter .3s; }
+:is(#services, #portfolio) .card { counter-increment: svc; }
+:is(#services, #portfolio) .card:hover { transform: translate(-3px, -4px); box-shadow: 9px 12px 0 var(--pg-shadow) !important; }
+:is(#services, #portfolio) .card:active { transform: scale(.98); box-shadow: 3px 4px 0 var(--pg-shadow) !important; }
+:is(#services, #portfolio) .row:has(.card:hover) > [class*="col-"]:not(:hover) .card { opacity: .5; transform: scale(.975); filter: saturate(.6); }
+
+/* CAIRAN: terisi dari bawah saat di-hover, permukaannya bergelombang */
+:is(#services, #portfolio) .card::after { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: calc(100% + 18px); background: var(--hm-btn);
+  transform: translateY(100%); transition: transform .85s cubic-bezier(.22, .9, .3, 1);
+  -webkit-mask: var(--hm-wave) 0 0 / 120px 18px repeat-x, linear-gradient(#000, #000) 0 17px / 100% 100% no-repeat;
+          mask: var(--hm-wave) 0 0 / 120px 18px repeat-x, linear-gradient(#000, #000) 0 17px / 100% 100% no-repeat;
+  animation: hmWaveMask 2.2s linear infinite paused; }
+:is(#services, #portfolio) .card:hover::after { transform: translateY(0); animation-play-state: running; }
+@keyframes hmWaveMask { to { -webkit-mask-position: 120px 0, 0 17px; mask-position: 120px 0, 0 17px; } }
+:is(#services, #portfolio) .card-body { position: relative; z-index: 1; }
+:is(#services, #portfolio) .card-body::before { content: counter(svc, decimal-leading-zero); position: absolute; top: 1rem; right: 1.3rem;
+  font: 700 .8rem "Courier New", monospace; color: var(--hm-accent); opacity: .6; transition: color .4s .12s; }
+:is(#services, #portfolio) .card :is(h3, p, .fw-semibold) { transition: color .4s .12s; }
+:is(#services, #portfolio) .card:hover :is(h3, p, .fw-semibold, .card-body::before) { color: var(--hm-btntext); }
+:is(#services, #portfolio) .card:hover .card-body::before { color: var(--hm-btntext); }
+:is(#services, #portfolio, #contact) .card :is(h3, h5) { color: var(--hm-text); font-weight: 700; }
+:is(#services, #portfolio, #contact) .card h3 { font-size: clamp(1.1rem, 1.2vw + .8rem, 1.35rem); }
+:is(#services, #contact) .card p { font-size: .95rem; line-height: 1.65; color: var(--hm-muted); }
+
+/* services: ikon melayang, berbalik warna + goyang saat hover */
+#services .card-body { padding: clamp(1.25rem, 3vw, 2.25rem) !important; }
+#services .feature-icon-1 { animation: hmBob 3.2s ease-in-out infinite; }
+#services .row > [class*="col-"]:nth-child(2) .feature-icon-1 { animation-delay: .5s; }
+#services .row > [class*="col-"]:nth-child(3) .feature-icon-1 { animation-delay: 1s; }
+#services .card:hover .feature-icon-1 { transform: rotate(-8deg) scale(1.1); border-radius: 50% !important; background: var(--hm-btntext) !important; color: var(--hm-btn); }
+#services .card:hover .feature-icon-1 i { display: inline-block; animation: hmWiggle .6s ease; }
+@keyframes hmBob { 50% { translate: 0 -6px; } }
+@keyframes hmWiggle { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+
+/* about: blob ilustrasi mengambang + keterangan gambar + bullet berpanah */
+#about img { background: var(--hm-bg2); border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; padding: 1.25rem; box-shadow: 8px 10px 0 var(--pg-shadow);
+  transition: border-radius .9s ease, transform .6s ease; animation: hmFloatImg 6s ease-in-out infinite; }
+#about img:hover { border-radius: 58% 42% 45% 55% / 45% 55% 50% 50%; transform: rotate(-2deg) scale(1.03); }
+@keyframes hmFloatImg { 50% { translate: 0 -10px; } }
+#about h4 { color: var(--hm-text); font-weight: 800; padding-left: .9rem; border-left: 4px solid var(--hm-accent); font-size: clamp(1.1rem, 1.2vw + .8rem, 1.4rem); }
+#about p, #about li { color: var(--hm-muted); line-height: 1.7; }
+#about strong, #about b { color: var(--hm-text); }
+#about ul { list-style: none; padding-left: 0; }
+#about li { position: relative; padding-left: 1.5rem; margin-bottom: .35rem; transition: transform .25s, color .25s; }
+#about li::before { content: "\25B8"; position: absolute; left: 0; color: var(--hm-accent); font-weight: 700; transition: transform .2s; }
+#about li:hover { transform: translateX(5px); color: var(--hm-text); }
+#about li:hover::before { transform: translateX(4px); }
+
+/* portfolio: gambar duotone merah, tinta menyusut ke pojok saat di-hover */
+#portfolio .card .mb-3 { position: relative; overflow: hidden; isolation: isolate; border-radius: .9rem; }
+#portfolio .card img { display: block; transition: transform .6s ease; }
+#portfolio .card:hover img { transform: scale(1.08) rotate(-1deg); }
+#portfolio .card .mb-3::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--hm-btn); mix-blend-mode: color;
+  clip-path: circle(150% at 88% 88%); transition: clip-path .9s cubic-bezier(.22, .9, .3, 1); }
+#portfolio .card:hover .mb-3::before { clip-path: circle(0% at 88% 88%); }
+#portfolio .card .mb-3::after { content: "GET /project \2192"; position: absolute; z-index: 2; left: .75rem; bottom: .75rem; padding: .3rem .75rem; border-radius: 50px;
+  font: 700 .7rem "Courier New", monospace; color: var(--hm-btntext); background: var(--hm-btn); box-shadow: 3px 4px 0 var(--hm-btnsh);
+  opacity: 0; transform: translateY(8px); transition: opacity .3s .15s, transform .3s .15s; pointer-events: none; }
+#portfolio .card:hover .mb-3::after { opacity: 1; transform: none; }
+
+/* contact: peta hangat + baris kontak terisi cairan dari kiri */
+#contact iframe { width: 100%; height: clamp(280px, 38vw, 440px); border: 0 !important; border-radius: 1.25rem; box-shadow: 6px 8px 0 var(--pg-shadow);
+  filter: sepia(.3) saturate(.85) hue-rotate(-15deg); transition: filter .5s, transform .4s; }
+#contact iframe:hover { filter: none; transform: scale(1.01); }
+#contact .d-flex.py-2 { padding-inline: .6rem; border-radius: .75rem; background: linear-gradient(var(--hm-btn), var(--hm-btn)) 0 0 / 0% 100% no-repeat;
+  transition: background-size .55s cubic-bezier(.22, .9, .3, 1), transform .25s; }
+#contact .d-flex.py-2:hover { background-size: 100% 100%; transform: translateX(6px); }
+#contact .d-flex.py-2:active { transform: translateX(2px) scale(.98); }
+#contact .d-flex.py-2 :is(h5, p, i) { transition: color .3s; }
+#contact .d-flex.py-2:hover :is(h5, p) { color: var(--hm-btntext); }
+#contact .d-flex.py-2 i { display: inline-block; color: var(--hm-accent) !important; transition: transform .25s, color .3s; }
+#contact .d-flex.py-2:hover i { transform: scale(1.2) rotate(-8deg); color: var(--hm-btntext) !important; }
+#contact .card p { margin-bottom: .5rem; }
+
+/* =========================================================
+   FOOTER: Compact, Identitas Kelompok 3, & Multi-Animasi
+   ========================================================= */
+.footer { position: relative; isolation: isolate; overflow: hidden; margin: 0 clamp(.5rem, 1.5vw, 1.25rem) .85rem; padding: 0 !important; border-radius: 22px;
+  background: var(--hm-ide) !important; color: var(--hm-line); border: 1px solid color-mix(in srgb, var(--hm-line) 18%, transparent);
+  box-shadow: 6px 7px 0 var(--pg-shadow); transition: transform .3s ease, box-shadow .3s ease; }
+.footer:hover { box-shadow: 8px 10px 0 var(--pg-shadow); }
+
+/* Animasi 1: Kilauan cahaya menyapu latar saat hover */
+.ft-shimmer { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--hm-pastel) 14%, transparent) 50%, transparent 70%);
+  transform: translateX(-100%); animation: ftSweep 6s ease-in-out infinite; }
+@keyframes ftSweep { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+/* Animasi 2: Gelembung mikro naik dari bawah */
+.ft-bubbles { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ft-bubbles span { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%;
+  background: color-mix(in srgb, var(--hm-pastel) 45%, transparent); animation: ftMicroBubble 4.5s ease-in infinite; }
+.ft-bubbles span:nth-child(1) { left: 12%; animation-delay: 0s; }
+.ft-bubbles span:nth-child(2) { left: 32%; width: 8px; height: 8px; animation-delay: 1.2s; animation-duration: 5.2s; }
+.ft-bubbles span:nth-child(3) { left: 55%; width: 5px; height: 5px; animation-delay: 2.5s; animation-duration: 3.8s; }
+.ft-bubbles span:nth-child(4) { left: 76%; width: 7px; height: 7px; animation-delay: .7s; animation-duration: 4.8s; }
+.ft-bubbles span:nth-child(5) { left: 91%; animation-delay: 1.9s; }
+.footer:hover .ft-bubbles span { animation-duration: 2.2s; background: var(--hm-pastel); }
+@keyframes ftMicroBubble {
+  0%   { transform: translateY(0) scale(.5); opacity: 0; }
+  25%  { opacity: .85; }
+  100% { transform: translateY(-115px) translateX(8px) scale(1.1); opacity: 0; }
+}
+
+.footer .container { position: relative; z-index: 1; padding: .85rem clamp(1rem, 2.5vw, 1.75rem); }
+
+/* Baris Utama */
+.ft-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+
+/* Kiri: Brand, Badge Kelompok 3 & Status */
+.ft-left { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.ft-logo { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; color: var(--hm-line); font-weight: 800; font-size: 1.05rem; }
+.ft-flask-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px;
+  background: var(--hm-btn); color: var(--hm-btntext); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.ft-logo:hover .ft-flask-icon { transform: rotate(-16deg) scale(1.12); }
+.ft-title b { color: var(--hm-pastel); }
+
+/* Badge Kelompok 3 dengan animasi border berdenyut */
+.ft-team { display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .7rem; border-radius: 50px;
+  font: 700 .74rem "Courier New", monospace; color: #3a1118; background: var(--hm-pastel);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--hm-pastel) 60%, transparent); animation: ftPulseTeam 2.6s infinite; }
+@keyframes ftPulseTeam { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.ft-status { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem; border-radius: 50px;
+  font: 600 .7rem "Courier New", monospace; color: #9be5ae; background: rgba(39, 201, 63, .12); border: 1px solid rgba(39, 201, 63, .3); }
+.ft-led { width: 6px; height: 6px; border-radius: 50%; background: #27c93f; animation: hmOnline 1.8s infinite; }
+@keyframes hmOnline { 0% { box-shadow: 0 0 0 0 rgba(39, 201, 63, .8); } 70%, 100% { box-shadow: 0 0 0 6px rgba(39, 201, 63, 0); } }
+
+/* Tengah: Navigasi Route dengan efek pengisian cairan dari bawah */
+.ft-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.ft-nav a { position: relative; padding: .28rem .72rem; border-radius: 50px; font: 600 .75rem "Courier New", monospace;
+  color: var(--hm-line); text-decoration: none; border: 1px solid color-mix(in srgb, var(--hm-line) 22%, transparent);
+  background: linear-gradient(var(--hm-pastel), var(--hm-pastel)) 0 100% / 100% 0% no-repeat;
+  transition: background-size .3s cubic-bezier(.22, .9, .3, 1), color .25s, transform .2s, border-color .25s; }
+.ft-nav a:hover { background-size: 100% 100%; border-color: var(--hm-pastel); color: #3a1118; transform: translateY(-2px); }
+
+/* Kanan: Sosial Media & Tombol Roket Ke Atas */
+.ft-right { display: flex; align-items: center; gap: .4rem; }
+.ft-icon, .ft-top { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: .85rem; text-decoration: none; transition: transform .25s, background-color .25s, color .25s; }
+.ft-icon { color: var(--hm-line); background: rgba(255, 255, 255, .08); border: 1px solid color-mix(in srgb, var(--hm-line) 18%, transparent); }
+.ft-icon:hover { color: #3a1118; background: var(--hm-pastel); transform: translateY(-3px) rotate(-10deg); }
+.ft-top { background: var(--hm-btn); color: var(--hm-btntext); margin-left: .2rem; }
+.ft-top:hover { background: var(--hm-pastel); color: #3a1118; transform: translateY(-3px); }
+.ft-top:hover i { animation: ftRocket .5s ease infinite alternate; }
+@keyframes ftRocket { from { transform: translateY(1px); } to { transform: translateY(-3px); } }
+
+/* Baris Bawah Super Tipis */
+.ft-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+  margin-top: .65rem; padding-top: .55rem; border-top: 1px dashed color-mix(in srgb, var(--hm-line) 16%, transparent);
+  font: 500 .72rem "Courier New", monospace; color: color-mix(in srgb, var(--hm-line) 70%, transparent); }
+.ft-bottom strong { color: var(--hm-pastel); }
+.ft-code { color: #9be5ae; opacity: .85; }
+
+/* =========================================================
+   HERO: animasi masuk saat halaman dibuka
+   ========================================================= */
+@keyframes hmIn { from { opacity: 0; transform: translateY(26px); } }
+.hm-hero .col-lg-7 > * { animation: hmIn .8s cubic-bezier(.2, .8, .2, 1) both; }
+.hm-hero .col-lg-7 > :nth-child(2) { animation-delay: .08s; } .hm-hero .col-lg-7 > :nth-child(3) { animation-delay: .16s; }
+.hm-hero .col-lg-7 > :nth-child(4) { animation-delay: .24s; } .hm-hero .col-lg-7 > :nth-child(5) { animation-delay: .32s; }
+.hm-flask-stage { animation: hmIn 1s .2s cubic-bezier(.2, .8, .2, 1) both; }
+.hm-potions { animation: hmIn .8s .45s cubic-bezier(.2, .8, .2, 1) both; }
+.hm-ide { animation: hmIn .9s .5s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* =========================================================
+   GERAK SAAT SCROLL (murni CSS, aktif di Edge/Chrome 115+, browser lain tampil biasa)
+   ========================================================= */
+@keyframes hmReveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes hmFromL { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes hmFromR { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+@keyframes hmHead { from { letter-spacing: 7px; opacity: 0; } to { letter-spacing: .5px; opacity: 1; } }
+@keyframes hmDrift { from { transform: translateY(70px) rotate(0); } to { transform: translateY(-70px) rotate(120deg); } }
+@keyframes hmPar { to { transform: translate(-8vmin, 12vmin) scale(1.15); } }
+@keyframes hmGauge { from { background-position: 100% 0, 0 0; } to { background-position: 100% 0, 0 100%; } }
+@keyframes hmGaugeX { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes hmPct { to { --hm-pct: 100; } }
+@supports (animation-timeline: view()) {
+  :is(#services, #about, #portfolio, #contact) .row > [class*="col-"] { animation: hmReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  :is(#services, #portfolio) .row.py-4 > [class*="col-"]:nth-child(3n+2) { animation-range: entry 8% entry 52%; }
+  :is(#services, #portfolio) .row.py-4 > [class*="col-"]:nth-child(3n+3) { animation-range: entry 16% entry 60%; }
+  :is(#services, #about, #portfolio, #contact) .col-lg-8 > h3 { animation: hmHead linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  :is(#services, #about, #portfolio, #contact)::before, :is(#services, #about, #portfolio, #contact)::after { animation: hmDrift linear both; animation-timeline: view(); }
+  .hm-hero::before { animation: hmPar linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+}
+/* tabung titrasi: cairan naik mengikuti scroll (bilah tipis di layar kecil) */
+@supports (animation-timeline: scroll()) {
+  body::before { content: ""; position: fixed; z-index: 1500; top: 0; left: 0; right: 0; height: 4px; pointer-events: none;
+    background: linear-gradient(to right, var(--hm-btn) 50%, transparent 50%) 0 0 / 200% 100% no-repeat; animation: hmGaugeX linear both; animation-timeline: scroll(root); }
+  body::after { content: counter(hmp) "%"; counter-reset: hmp var(--hm-pct); display: none; position: fixed; z-index: 1500; pointer-events: none;
+    font: 700 .68rem "Courier New", monospace; color: var(--hm-accent); text-align: center; animation: hmPct linear both; animation-timeline: scroll(root); }
+}
+@media (min-width: 1200px) {
+  @supports (animation-timeline: scroll()) {
+    body::before { top: 50%; left: auto; right: clamp(8px, 1.2vw, 20px); translate: 0 -50%; width: 20px; height: 34vh; border: 2px solid var(--hm-accent); border-radius: 6px 6px 14px 14px;
+      background:
+        repeating-linear-gradient(to bottom, color-mix(in srgb, var(--hm-accent) 70%, transparent) 0 1px, transparent 1px 10%) 100% 0 / 45% 100% no-repeat,
+        linear-gradient(to top, var(--hm-btn) 50%, transparent 50%) 0 0 / 100% 200% no-repeat,
+        color-mix(in srgb, var(--pg-card) 85%, transparent);
+      animation-name: hmGauge; }
+    body::after { display: block; right: clamp(8px, 1.2vw, 20px); width: 24px; top: calc(50% + 17vh + 10px); }
+  }
+}
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #about .row > .col-lg-5, #contact .row > .col-lg-7 { animation-name: hmFromL; }
+    #about .row > .col-lg-7, #contact .row > .col-lg-5 { animation-name: hmFromR; }
+  }
+}
+
+/* =========================================================
+   RESPONSIF
+   ========================================================= */
+@media (min-width: 992px) { .hm-hero { min-height: calc(100vh - 112px); min-height: calc(100dvh - 112px); } }
+
+@media (max-width: 991.98px) {
+  .navbar-collapse { margin-top: .75rem; padding: .75rem; background: var(--pg-card); border: 1px solid var(--pg-line);
+    border-radius: 1rem; box-shadow: 6px 8px 0 var(--pg-shadow); }
+  .navbar-light .navbar-nav .nav-link { padding: .65rem 1rem; }
+  #about .row { --bs-gutter-y: 2rem; }
+  #about img { display: block; max-width: min(100%, 340px); margin-inline: auto; }
+}
+
+/* layar sentuh: tidak ada hover, jadi kartu menampilkan sedikit cairan sebagai petunjuk (ketuk = terisi penuh) */
+@media (hover: none) {
+  :is(#services, #portfolio) .card::after { transform: translateY(88%); animation-play-state: running; }
+  :is(#services, #portfolio) .card:hover::after { transform: translateY(0); }
+}
+
+@media (max-width: 575.98px) {
+  .hm-hero { margin-inline: .5rem; border-radius: 24px; }
+  .hm-hero::after { inset: 8px; border-radius: 18px; }
+  .hm-title { font-size: 1.7rem; }
+  .hm-lead { font-size: .95rem; }
+  .hm-btn { padding: .6rem 1.1rem; font-size: .9rem; }
+  .hm-stats { gap: 1.25rem; } .hm-count { font-size: 1.4rem; }
+  .hm-flask-stage { width: 170px; margin-block: 1.5rem; }
+  .hm-potions { flex-wrap: wrap; }
+  .hm-panes { height: auto; min-height: 9rem; max-height: 14rem; }
+  :is(#services, #about, #portfolio, #contact)::before { opacity: .6; }
+  .footer { margin-inline: .5rem; border-radius: 24px; }
+  .footer .copyright { font-size: .78rem; }
+  .footer .link a { padding: .3rem .75rem; font-size: .72rem; }
+  .footer .container::before { font-size: .64rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero *, .hm-hero *::before, .hm-hero *::after, .hm-hero::before, .hm-flask-stage, .hm-potions, .hm-ide,
+  :is(#services, #about, #portfolio, #contact) *, :is(#services, #about, #portfolio, #contact)::before, :is(#services, #about, #portfolio, #contact)::after,
+  :is(#services, #portfolio) .card::after, .footer, .footer *, .footer *::before { animation: none !important; }
+  body::before, body::after { display: none !important; }
+}
+.footer { flex-shrink: 0; }
+@media (max-width: 767.98px) {
+  .ft-row, .ft-bottom { justify-content: center; text-align: center; }
+  .ft-left { justify-content: center; }
+}
+
+/* =========================================================
+   INTERACTIVE LAB CANVAS (Semua menu kecuali Home)
+   ========================================================= */
+.lab-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.lab-bg-canvas.is-active {
+  opacity: 1;
+}
+main > :is(#services, #about, #portfolio, #contact) {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-bg-canvas { display: none !important; }
+}
+
+.bg-nav {
+  position: sticky !important;
+  top: 0;
+  z-index: 1050;
+  background-color: color-mix(in srgb, var(--pg-bg) 88%, transparent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--hm-accent) 14%, transparent);
+}
+.navbar-nav .nav-link.is-current {
+  color: var(--hm-btntext) !important;
+  background-size: 100% 100% !important;
+}
+.navbar-nav .nav-link.is-current::before {
+  width: .55em !important;
+  opacity: 1 !important;
+}
+
+/* REVISI 3: Perkecil Ruang Kosong di Bawah Editor (Home) */
+.hm-hero {
+  min-height: auto !important;
+  padding: 1.25rem 0 1.5rem !important;
+  margin-bottom: .5rem !important;
+}
+.hm-ide {
+  margin-top: 1rem !important;
+}
+.hm-panes {
+  height: auto !important;
+  min-height: 7.8rem !important;
+  max-height: 10.5rem !important;
+  padding: .8rem 1.15rem !important;
+}
+
+/* REVISI 1: Animasi Tuang Cairan Labu Realistis (Mengikuti Gravitasi + Percikan) */
+.hm-tilt {
+  transform-origin: 58% 45% !important;
+}
+.hm-liquid {
+  transform-origin: 120px 180px !important;
+}
+.hm-flask-stage::after {
+  left: 72% !important;
+  top: 23% !important;
+  width: 24px !important;
+  height: 0;
+  background: none !important;
+  border-top: 5px solid var(--hm-liq1) !important;
+  border-right: 6px solid var(--hm-liq2) !important;
+  border-radius: 0 20px 8px 0 !important;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .22));
+}
+.hm-drops {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.hm-drops i {
+  position: absolute;
+  left: 79%;
+  top: 48%;
+  width: 6px;
+  height: 10px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: var(--hm-liq1);
+  opacity: 0;
+}
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-tilt { animation: hmPourRealA 1.65s cubic-bezier(.4, 0, .2, 1) !important; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-tilt { animation: hmPourRealB 1.65s cubic-bezier(.4, 0, .2, 1) !important; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-liquid { animation: hmLiqRealA 1.65s cubic-bezier(.4, 0, .2, 1), hmSlosh 3.6s ease-in-out infinite !important; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-liquid { animation: hmLiqRealB 1.65s cubic-bezier(.4, 0, .2, 1), hmSlosh 3.6s ease-in-out infinite !important; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-flask-stage::after { animation: hmStreamRealA 1.65s ease-in-out !important; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-flask-stage::after { animation: hmStreamRealB 1.65s ease-in-out !important; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-drops i:nth-child(1),
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-drops i:nth-child(1) { animation: hmDropReal 1.65s .42s ease-in !important; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-drops i:nth-child(2),
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-drops i:nth-child(2) { animation: hmDropReal 1.65s .58s ease-in !important; left: 81.5%; width: 5px; height: 7px; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-drops i:nth-child(3),
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-drops i:nth-child(3) { animation: hmDropReal 1.65s .74s ease-in !important; left: 77.5%; width: 4px; height: 6px; }
+
+@keyframes hmPourRealA { 0%, 100% { transform: none; } 25%, 70% { transform: rotate(46deg) translate(4px, -6px); } }
+@keyframes hmPourRealB { 0%, 100% { transform: none; } 25%, 70% { transform: rotate(46deg) translate(4px, -6px); } }
+@keyframes hmLiqRealA  { 0%, 100% { transform: rotate(0deg) translate(0, 0); } 25%, 70% { transform: rotate(-36deg) translate(-16px, -18px) scaleX(1.35); } }
+@keyframes hmLiqRealB  { 0%, 100% { transform: rotate(0deg) translate(0, 0); } 25%, 70% { transform: rotate(-36deg) translate(-16px, -18px) scaleX(1.35); } }
+@keyframes hmStreamRealA {
+  0%, 24%  { height: 0; width: 6px; opacity: 0; transform: translateY(0); }
+  32%      { opacity: 1; width: 22px; }
+  45%, 68% { height: 44%; width: 24px; opacity: 1; transform: translateY(0); }
+  85%      { height: 22%; width: 14px; opacity: .7; transform: translateY(28px); }
+  100%     { height: 0; opacity: 0; transform: translateY(45px); }
+}
+@keyframes hmStreamRealB {
+  0%, 24%  { height: 0; width: 6px; opacity: 0; transform: translateY(0); }
+  32%      { opacity: 1; width: 22px; }
+  45%, 68% { height: 44%; width: 24px; opacity: 1; transform: translateY(0); }
+  85%      { height: 22%; width: 14px; opacity: .7; transform: translateY(28px); }
+  100%     { height: 0; opacity: 0; transform: translateY(45px); }
+}
+@keyframes hmDropReal {
+  0%   { opacity: 0; transform: translateY(0) scale(.6); }
+  20%  { opacity: .95; transform: translateY(10px) scale(1); }
+  100% { opacity: 0; transform: translateY(65px) scale(.7); }
+}
+
+/* REVISI 4: Kartu Services (Hanya Judul Besar -> Hover Naik Merah + Penjelasan Muncul + Code Kontras) */
+#services .card {
+  min-height: 270px !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+#services .card-body {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem) !important;
+}
+#services .card h3 {
+  font-size: clamp(1.4rem, 1.7vw + .85rem, 1.8rem) !important;
+  font-weight: 800 !important;
+  margin-bottom: 0 !important;
+  transition: transform .45s cubic-bezier(.22, .9, .3, 1), color .35s !important;
+}
+#services .card p {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  transform: translateY(28px) !important;
+  transition:
+    max-height .55s cubic-bezier(.22, .9, .3, 1),
+    opacity .45s ease .12s,
+    transform .5s cubic-bezier(.22, .9, .3, 1) .08s,
+    margin-top .45s ease,
+    color .35s !important;
+}
+#services .card:hover .feature-icon-1 {
+  transform: rotate(-8deg) scale(.9) !important;
+  margin-bottom: .75rem !important;
+}
+#services .card:hover h3 {
+  color: var(--hm-btntext) !important;
+  transform: translateY(-2px) !important;
+}
+#services .card:hover p {
+  max-height: 200px !important;
+  opacity: 1 !important;
+  margin-top: .75rem !important;
+  transform: translateY(0) !important;
+  color: var(--hm-btntext) !important;
+}
+#services .card code {
+  display: inline-block;
+  padding: .15em .55em !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  color: #3a1118 !important;
+  background: var(--hm-pastel) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+}
+
+/* REVISI 5: Kartu Portfolio Nomor 5 & 6 Rata Tengah (Center) */
+#portfolio .row.py-4 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: clamp(1rem, 2.5vw, 1.75rem) !important;
+}
+#portfolio .row.py-4 > [class*="col-"] {
+  flex: 0 1 calc(33.333% - 1.2rem) !important;
+  min-width: min(100%, 275px) !important;
+  max-width: 390px !important;
+}
+
+body {
+  padding-top: 76px !important;
+}
+.bg-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1060 !important;
+  background-color: color-mix(in srgb, var(--pg-bg) 90%, transparent) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--hm-accent) 15%, transparent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .04);
+}
+/* Beri jarak aman saat klik link #services, #about, #portfolio, #contact */
+#home, #services, #about, #portfolio, #contact {
+  scroll-margin-top: 84px;
+}
+
+/* 2. Reset aturan lama :target agar TIDAK ada 2 menu menyala bersamaan */
+html:not(:has(:target)) .navbar-nav .nav-link[href="#home"],
+html:has(#home:target) .navbar-nav .nav-link[href="#home"],
+html:has(#services:target) .navbar-nav .nav-link[href="#services"],
+html:has(#about:target) .navbar-nav .nav-link[href="#about"],
+html:has(#portfolio:target) .navbar-nav .nav-link[href="#portfolio"],
+html:has(#contact:target) .navbar-nav .nav-link[href="#contact"] {
+  color: var(--hm-text) !important;
+  background-size: 100% 0% !important;
+}
+html:not(:has(:target)) .navbar-nav .nav-link[href="#home"]::before,
+html:has(#home:target) .navbar-nav .nav-link[href="#home"]::before,
+html:has(#services:target) .navbar-nav .nav-link[href="#services"]::before,
+html:has(#about:target) .navbar-nav .nav-link[href="#about"]::before,
+html:has(#portfolio:target) .navbar-nav .nav-link[href="#portfolio"]::before,
+html:has(#contact:target) .navbar-nav .nav-link[href="#contact"]::before {
+  width: 0 !important;
+  opacity: 0 !important;
+}
+
+/* Hanya menu dengan class .is-current yang menyala merah */
+.navbar-light .navbar-nav .nav-link.is-current {
+  color: var(--hm-btntext) !important;
+  background-size: 100% 100% !important;
+}
+.navbar-light .navbar-nav .nav-link.is-current::before {
+  width: .55em !important;
+  opacity: 1 !important;
+}
+
+/* 3. Aliran Cairan SVG Melengkung Realistis dari Mulut Labu */
+.hm-flask-stage::after {
+  display: none !important; /* matikan garis kaku lama */
+}
+.hm-tilt {
+  transform-origin: 55% 48% !important;
+}
+.hm-liquid {
+  transform-origin: 120px 185px !important;
+}
+.hm-stream-svg {
+  position: absolute;
+  left: 69%;
+  top: 23%;
+  width: 95px;
+  height: 135px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.hm-stream-path {
+  stroke: var(--hm-liq2);
+  stroke-width: 7;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  opacity: 0;
+}
+.hm-stream-core {
+  stroke: var(--hm-liq1);
+  stroke-width: 3;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  opacity: 0;
+}
+.hm-sp {
+  fill: var(--hm-liq1);
+  opacity: 0;
+}
+
+/* Trigger animasi aliran SVG & percikan saat tombol ramuan berganti */
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-tilt { animation: hmFlaskPourA 1.75s cubic-bezier(.38, 0, .2, 1) !important; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-tilt { animation: hmFlaskPourB 1.75s cubic-bezier(.38, 0, .2, 1) !important; }
+
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-liquid { animation: hmLiqGravityA 1.75s cubic-bezier(.38, 0, .2, 1), hmSlosh 3.6s ease-in-out infinite !important; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-liquid { animation: hmLiqGravityB 1.75s cubic-bezier(.38, 0, .2, 1), hmSlosh 3.6s ease-in-out infinite !important; }
+
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-stream-path,
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-stream-core { animation: hmLiquidFlowA 1.75s ease-in-out !important; }
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-stream-path,
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-stream-core { animation: hmLiquidFlowB 1.75s ease-in-out !important; }
+
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-sp.s1,
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-sp.s1 { animation: hmSplash1 1.75s ease-out !important; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-sp.s2,
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-sp.s2 { animation: hmSplash2 1.75s ease-out !important; }
+.hm-hero:has(#hmPot1:checked, #hmPot3:checked) .hm-sp.s3,
+.hm-hero:has(#hmPot2:checked, #hmPot4:checked) .hm-sp.s3 { animation: hmSplash3 1.75s ease-out !important; }
+
+@keyframes hmFlaskPourA {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  26%, 68% { transform: rotate(52deg) translate(6px, -8px); }
+}
+@keyframes hmFlaskPourB {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  26%, 68% { transform: rotate(52deg) translate(6px, -8px); }
+}
+
+/* Cairan di dalam labu mengalir menuju leher gelas & menjaga permukaan mendatar */
+@keyframes hmLiqGravityA {
+  0%, 100% { transform: rotate(0deg) translate(0, 0) scale(1); }
+  26%, 68% { transform: rotate(-44deg) translate(-18px, -24px) scale(1.42, 1.15); }
+}
+@keyframes hmLiqGravityB {
+  0%, 100% { transform: rotate(0deg) translate(0, 0) scale(1); }
+  26%, 68% { transform: rotate(-44deg) translate(-18px, -24px) scale(1.42, 1.15); }
+}
+
+/* Aliran keluar dari mulut gelas menuju bawah lalu putus tetesannya */
+@keyframes hmLiquidFlowA {
+  0%, 24%  { stroke-dashoffset: 140; opacity: 0; }
+  30%      { opacity: 1; }
+  46%, 68% { stroke-dashoffset: 0; opacity: 1; }
+  88%      { stroke-dashoffset: -140; opacity: .85; }
+  100%     { stroke-dashoffset: -140; opacity: 0; }
+}
+@keyframes hmLiquidFlowB {
+  0%, 24%  { stroke-dashoffset: 140; opacity: 0; }
+  30%      { opacity: 1; }
+  46%, 68% { stroke-dashoffset: 0; opacity: 1; }
+  88%      { stroke-dashoffset: -140; opacity: .85; }
+  100%     { stroke-dashoffset: -140; opacity: 0; }
+}
+
+@keyframes hmSplash1 {
+  0%, 42%  { opacity: 0; transform: translate(0, 0) scale(.4); }
+  52%      { opacity: 1; transform: translate(0, -10px) scale(1.1); }
+  75%      { opacity: 0; transform: translate(2px, 14px) scale(.5); }
+  100%     { opacity: 0; }
+}
+@keyframes hmSplash2 {
+  0%, 45%  { opacity: 0; transform: translate(0, 0) scale(.4); }
+  56%      { opacity: 1; transform: translate(-12px, -14px) scale(1); }
+  78%      { opacity: 0; transform: translate(-18px, 10px) scale(.4); }
+  100%     { opacity: 0; }
+}
+@keyframes hmSplash3 {
+  0%, 48%  { opacity: 0; transform: translate(0, 0) scale(.4); }
+  58%      { opacity: 1; transform: translate(12px, -12px) scale(1); }
+  80%      { opacity: 0; transform: translate(18px, 12px) scale(.4); }
+  100%     { opacity: 0; }
+}

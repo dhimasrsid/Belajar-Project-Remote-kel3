@@ -24,7 +24,7 @@
     <!-- Bootstrap Icons -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css?v=3"
     />
 
     <!-- Font -->
@@ -39,7 +39,7 @@
 
   <body id="home" class="d-flex flex-column h-100">
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light py-4 bg-nav">
+    <nav class="navbar navbar-expand-lg navbar-light py-3 bg-nav sticky-top">
         <div class="container">
             <!-- Brand -->
             <a class="navbar-brand" href="#home">
@@ -132,6 +132,17 @@
                                     <text x="120" y="215" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="24" fill="#fff4f0">Flask</text>
                                 </svg>
                             </div>
+                            <label for="hmPot2" class="hm-pour hm-pour-2" aria-label="Tuang ramuan berikutnya"></label>
+                            <label for="hmPot3" class="hm-pour hm-pour-3" aria-label="Tuang ramuan berikutnya"></label>
+                            <label for="hmPot4" class="hm-pour hm-pour-4" aria-label="Tuang ramuan berikutnya"></label>
+                            <label for="hmPot1" class="hm-pour hm-pour-1" aria-label="Tuang ramuan berikutnya"></label>
+                            <svg class="hm-stream-svg" viewBox="0 0 120 150" aria-hidden="true">
+                                <path class="hm-stream-path" d="M 18 14 Q 54 18, 62 128" fill="none" stroke-linecap="round"/>
+                                <path class="hm-stream-core" d="M 18 14 Q 54 18, 62 128" fill="none" stroke-linecap="round"/>
+                                <circle class="hm-sp s1" cx="62" cy="132" r="3.5"/>
+                                <circle class="hm-sp s2" cx="55" cy="126" r="2.5"/>
+                                <circle class="hm-sp s3" cx="69" cy="128" r="2.8"/>
+                            </svg>
                         </div>
 
                         <div class="hm-potions" role="radiogroup" aria-label="Pilih ramuan">
@@ -440,7 +451,6 @@ model = joblib.load(<span class="s">"model.pkl"</span>)
         </div>
 
         <!-- Contact -->
-         <!-- CONTACT -->
         <div id="contact" class="container text-center pt-4 pb-5">
             <div class="row">
                 <div class="col-lg-8 mx-auto">
@@ -503,31 +513,57 @@ model = joblib.load(<span class="s">"model.pkl"</span>)
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer mt-auto py-4 bg-white">
-      <div class="container">
-        <div
-          class="d-flex flex-column flex-md-row align-items-center align-items-md-left text-body"
-        >
-          <div class="copyright text-center mb-2 mb-md-0">
-            &copy; 2022 -
-            <a
-              href="https://pustakakoding.com/"
-              target="_blank"
-              class="fw-bolder"
-              >Pustaka Koding</a
-            >. All rights reserved.
-          </div>
-          <div class="link ms-md-auto">
-            <a href="https://pustakakoding.com/" target="_blank"
-              >Terms & Conditions</a
-            >
-          </div>
+<!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="ft-shimmer" aria-hidden="true"></div>
+        <div class="ft-bubbles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
         </div>
-      </div>
+
+        <div class="container">
+            <div class="ft-row">
+                <!-- Kiri: Ikon labu beranimasi + Brand & Kelompok 3 -->
+                <div class="ft-left">
+                    <a href="#home" class="ft-logo" aria-label="FlaskLab Home">
+                        <span class="ft-flask-icon">
+                            <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M19 9h10M21 9v10L12 36c-1 2 0 4 3 4h18c3 0 4-2 3-4l-9-17V9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path class="ft-liq" d="M15 30h18l3 6H12z" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <span class="ft-title">Flask<b>Lab</b></span>
+                    </a>
+                    <span class="ft-team"><i class="bi bi-people-fill"></i> Kelompok 3</span>
+                    <span class="ft-status"><i class="ft-led"></i> 200 OK</span>
+                </div>
+
+                <!-- Tengah: Navigasi Route Ringkas -->
+                <nav class="ft-nav" aria-label="Footer Navigation">
+                    <a href="#services">/services</a>
+                    <a href="#about">/about</a>
+                    <a href="#portfolio">/portfolio</a>
+                    <a href="#contact">/contact</a>
+                </nav>
+
+                <!-- Kanan: Sosial Media & Tombol Ke Atas -->
+                <div class="ft-right">
+                    <a href="https://www.instagram.com/pustakakoding/" target="_blank" class="ft-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.youtube.com/channel/UCbgv9z5lRwtXX_lUZ5-x8Ew" target="_blank" class="ft-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="https://github.com/dhimasrsid/Belajar-Project-Remote-kel3" target="_blank" class="ft-icon" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="#home" class="ft-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
+                </div>
+            </div>
+
+            <!-- Baris Bawah Super Tipis: Copyright -->
+            <div class="ft-bottom">
+                <span>&copy; 2026 FlaskLab &middot; Developed by <strong>Kelompok 3</strong></span>
+                <span class="ft-code">flask run --port=5000</span>
+            </div>
+        </div>
     </footer>
 
-    <!-- Popper and Bootstrap JS -->
+<!-- Popper and Bootstrap JS -->
+<!-- Popper and Bootstrap JS -->
     <script
       src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
       integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
@@ -538,5 +574,52 @@ model = joblib.load(<span class="s">"model.pkl"</span>)
       integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V"
       crossorigin="anonymous"
     ></script>
+
+    <!-- Background Interaktif (Menghindar dari Kursor) + Deteksi Menu Aktif -->
+    <canvas id="labBgCanvas" class="lab-bg-canvas" aria-hidden="true"></canvas>
+    <script>
+      (() => {
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        const sectionIds = ['home', 'services', 'about', 'portfolio', 'contact'];
+        const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+        const setActiveLink = (id) => {
+          document.body.setAttribute('data-active-menu', id);
+          navLinks.forEach(link => {
+            const isMatch = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('is-current', isMatch);
+          });
+        };
+
+        const updateActiveNav = () => {
+          const triggerPoint = window.scrollY + 180;
+          let currentId = 'home';
+
+          for (const sec of sections) {
+            if (sec.offsetTop <= triggerPoint) {
+              currentId = sec.id;
+            }
+          }
+
+          // Jika sudah mentok paling bawah halaman, pastikan Contact aktif
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+            currentId = 'contact';
+          }
+
+          setActiveLink(currentId);
+        };
+
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            const targetId = link.getAttribute('href').replace('#', '');
+            setActiveLink(targetId);
+          });
+        });
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        window.addEventListener('resize', updateActiveNav, { passive: true });
+        updateActiveNav();
+      })();
+    </script>
   </body>
-</html>
+</html>   
