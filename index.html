@@ -97,7 +97,8 @@
                         <p class="hm-lead">Flask adalah microframework Python di atas Werkzeug &amp; Jinja2: inti kecil, fleksibel, dan tumbuh lewat extension. Kami memakainya untuk web app, REST API, dan deployment model machine learning.</p>
                         <div class="d-flex flex-wrap gap-3 mb-4">
                             <a href="#services" class="hm-btn hm-btn-primary">Explore Routes <i class="bi bi-arrow-right"></i></a>
-                            <a href="https://api.whatsapp.com/send?phone=6285880783699&text=Assalamualaikum.." class="hm-btn hm-btn-ghost"><i class="bi bi-whatsapp"></i> Let's talk with us</a>                        </div>
+                            <a href="https://api.whatsapp.com/send?phone=6285880783699&text=Assalamualaikum.." target="_blank" rel="noopener noreferrer" class="hm-btn hm-btn-ghost"><i class="bi bi-whatsapp"></i> Let's talk with us</a>
+                        </div>
                         <div class="hm-stats">
                             <div><b class="hm-count n50"></b>+<small>Projects</small></div>
                             <div><b class="hm-count n30"></b>+<small>API Endpoints</small></div>
@@ -290,7 +291,7 @@ model = joblib.load(<span class="s">"model.pkl"</span>)
       <div id="about" class="container text-center py-5">
         <div class="row">
           <div class="col-lg-8 mx-auto">
-            <h3 class="fw-bold lh-2 mb-3">TENTANG FLASK</h3>
+            <h3 class="fw-bold lh-2 mb-3">ABOUT FLASK</h3>
             <p class="lead">
               Mengenal Flask, framework Python yang ringan dan fleksibel untuk
               membangun aplikasi web dengan mudah dan efisien.
@@ -563,7 +564,6 @@ model = joblib.load(<span class="s">"model.pkl"</span>)
     </footer>
 
 <!-- Popper and Bootstrap JS -->
-<!-- Popper and Bootstrap JS -->
     <script
       src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
       integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
@@ -575,51 +575,5 @@ model = joblib.load(<span class="s">"model.pkl"</span>)
       crossorigin="anonymous"
     ></script>
 
-    <!-- Background Interaktif (Menghindar dari Kursor) + Deteksi Menu Aktif -->
-    <canvas id="labBgCanvas" class="lab-bg-canvas" aria-hidden="true"></canvas>
-    <script>
-      (() => {
-        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-        const sectionIds = ['home', 'services', 'about', 'portfolio', 'contact'];
-        const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
-
-        const setActiveLink = (id) => {
-          document.body.setAttribute('data-active-menu', id);
-          navLinks.forEach(link => {
-            const isMatch = link.getAttribute('href') === `#${id}`;
-            link.classList.toggle('is-current', isMatch);
-          });
-        };
-
-        const updateActiveNav = () => {
-          const triggerPoint = window.scrollY + 180;
-          let currentId = 'home';
-
-          for (const sec of sections) {
-            if (sec.offsetTop <= triggerPoint) {
-              currentId = sec.id;
-            }
-          }
-
-          // Jika sudah mentok paling bawah halaman, pastikan Contact aktif
-          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-            currentId = 'contact';
-          }
-
-          setActiveLink(currentId);
-        };
-
-        navLinks.forEach(link => {
-          link.addEventListener('click', () => {
-            const targetId = link.getAttribute('href').replace('#', '');
-            setActiveLink(targetId);
-          });
-        });
-
-        window.addEventListener('scroll', updateActiveNav, { passive: true });
-        window.addEventListener('resize', updateActiveNav, { passive: true });
-        updateActiveNav();
-      })();
-    </script>
   </body>
 </html>   
