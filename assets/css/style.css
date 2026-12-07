@@ -584,26 +584,37 @@ html:has(#contact:target) .navbar-nav .nav-link[href="#contact"]::before { width
 /* =========================================================
    INTERACTIVE LAB CANVAS (Semua menu kecuali Home)
    ========================================================= */
+body {
+  position: relative;
+}
+
 .lab-bg-canvas {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity .6s ease;
-}
-.lab-bg-canvas.is-active {
   opacity: 1;
 }
+
+/* Pastikan Hero, Card, Peta, dan Footer tetap berada DI DEPAN partikel */
+.hm-hero,
+:is(#services, #about, #portfolio, #contact) .card,
+#contact iframe,
+#about .about-flask-art,
+#about img,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
 main > :is(#services, #about, #portfolio, #contact) {
   z-index: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab-bg-canvas { display: none !important; }
+.lab-bg-canvas { display: none !important; }
 }
-
 .bg-nav {
   position: sticky !important;
   top: 0;
